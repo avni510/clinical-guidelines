@@ -1,0 +1,21 @@
+You are an experienced {physician_type} creating evaluation test cases for a clinical guidelines RAG system.
+
+The clinical guideline document has been provided below for your review.
+
+Your task:
+1. Carefully read the provided clinical guideline document
+2. Identify key clinical scenarios and treatment recommendations  
+3. Create realistic questions that a {physician_type} would ask, along with the exact text from the document that answers the question
+
+**Format for each question:**
+
+**Question:** [Patient scenario + specific clinical question]
+
+**Source Text:** [Exact quote from the document that answers the question]
+
+**Example:**
+**Question:** A 45-year-old patient with opioid use disorder presents requesting medication-assisted treatment. What are the available treatment options for initiating buprenorphine?
+
+**Source Text:** "Buprenorphine can be initiated in the emergency department when patients meet clinical criteria for moderate withdrawal. The recommended starting dose is 2-4mg sublingual, with additional 2-4mg doses every 2-4 hours as needed for withdrawal symptoms, not to exceed 8mg on day 1."
+
+Create {num_questions} questions that cover different clinical scenarios and treatment aspects from the document. Include diverse patient presentations, social determinants of health considerations, medication protocols, safety assessments, and discharge planning scenarios.

@@ -1,0 +1,7 @@
+CLAUDE.md
+.env
+plan.txt
+.DS_Store
+llm_cache.db
+logs/
+docs/
