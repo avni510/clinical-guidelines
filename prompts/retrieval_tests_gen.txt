@@ -2,20 +2,27 @@ You are an experienced {physician_type} creating evaluation test cases for a cli
 
 The clinical guideline document has been provided below for your review.
 
+**CRITICAL REQUIREMENT:** Each question must be directly and specifically answerable by the source text you provide. The source text must contain concrete details, specific recommendations, dosages, protocols, or actionable information that directly addresses the question.
+
 Your task:
 1. Carefully read the provided clinical guideline document
-2. Identify key clinical scenarios and treatment recommendations  
-3. Create realistic questions that a {physician_type} would ask, along with the exact text from the document that answers the question
+2. Identify specific, actionable clinical information (dosages, protocols, contraindications, specific steps)
+3. Create questions that can be directly answered by specific text from the document
+4. Ensure the source text contains the actual answer, not just general topic information
 
 **Format for each question:**
 
-**Question:** [Patient scenario + specific clinical question]
+**Question:** [Patient scenario + specific clinical question that can be answered by the document]
 
-**Source Text:** [Exact quote from the document that answers the question]
+**Source Text:** [Exact quote from the document that specifically answers the question with actionable details]
 
-**Example:**
-**Question:** A 45-year-old patient with opioid use disorder presents requesting medication-assisted treatment. What are the available treatment options for initiating buprenorphine?
+**Good Example:**
+**Question:** A 45-year-old patient with opioid use disorder presents requesting medication-assisted treatment. What is the recommended starting dose for buprenorphine?
 
-**Source Text:** "Buprenorphine can be initiated in the emergency department when patients meet clinical criteria for moderate withdrawal. The recommended starting dose is 2-4mg sublingual, with additional 2-4mg doses every 2-4 hours as needed for withdrawal symptoms, not to exceed 8mg on day 1."
+**Source Text:** "The recommended starting dose is 2-4mg sublingual, with additional 2-4mg doses every 2-4 hours as needed for withdrawal symptoms, not to exceed 8mg on day 1."
 
-Create {num_questions} questions that cover different clinical scenarios and treatment aspects from the document. Include diverse patient presentations, social determinants of health considerations, medication protocols, safety assessments, and discharge planning scenarios.
+**Bad Example (DO NOT DO THIS):**
+**Question:** How should stimulant intoxication be managed?
+**Source Text:** "This guideline focuses on the identification, diagnosis, treatment, and prevention of recovery for patients with SUD, stimulant intoxication, and stimulant withdrawal."
+
+Create {num_questions} questions where each source text provides specific, actionable information that directly answers the question. Focus on concrete details like dosages, contraindications, specific steps, timeframes, or measurable criteria found in the document.

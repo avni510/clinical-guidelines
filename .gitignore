@@ -5,3 +5,4 @@ plan.txt
 llm_cache.db
 logs/
 docs/
+__pycache__/

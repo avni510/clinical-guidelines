@@ -17,7 +17,7 @@ from PIL import Image
 class LLMClient:
     def __init__(self, cache_db_path: str = "llm_cache.db"):
         self.logger = logging.getLogger(__name__)
-        # self.cache = SQLiteCache(database_path=cache_db_path)
+        self.cache = SQLiteCache(database_path=cache_db_path)
 
     def make_llm_call(
         self,
@@ -66,13 +66,6 @@ class LLMClient:
         self.logger.info(f"Response type: {type(response)}")
         self.logger.info(f"Response: {response}")
         
-        # Debug: check if response has the expected structure
-        if hasattr(response, 'test_cases'):
-            self.logger.info(f"Found test_cases with {len(response.test_cases)} items")
-        else:
-            self.logger.warning("No test_cases field found in response")
-            self.logger.info(f"Available attributes: {dir(response)}")
-        
         return response
 
     async def make_batch_llm_calls(
@@ -107,8 +100,8 @@ class LLMClient:
             llm = ChatAnthropic(
                 model=model_name,
                 temperature=temperature,
-                max_tokens=max_tokens
-                # cache=self.cache
+                max_tokens=max_tokens,
+                cache=self.cache
             )
             return llm
         elif "gpt" in model_name.lower() or "o1" in model_name.lower():

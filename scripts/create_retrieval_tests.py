@@ -7,6 +7,7 @@ from typing import List
 from dotenv import load_dotenv
 from langchain_core.messages import HumanMessage
 import base64
+from tqdm import tqdm
 
 import sys
 sys.path.append(str(Path(__file__).parent.parent))
@@ -22,11 +23,20 @@ def parse_args(args):
     parser.add_argument("--prompt-path", help="Path to QA generator prompt file", default="prompts/retrieval_tests_gen.txt")
     parser.add_argument("--tests-dir", help="Directory to save test cases", default="tests/retrieval/")
     parser.add_argument("--docs-dir", help="Directory containing clinical documents", default="docs/")
-    parser.add_argument("--pages-per-chunk", type=int, default=2, help="Number of pages to process per LLM call")
+    parser.add_argument("--pages-per-chunk", type=int, default=3, help="Number of pages to process per LLM call")
     parser.add_argument("--num-questions", type=int, default=3, help="Number of questions to generate per chunk")
     parsed_args = parser.parse_args(args)
 
     return parsed_args
+
+def calculate_total_iterations(pdf_files, physician_types, pages_per_chunk, document_processor):
+    """Calculate total number of LLM calls for progress tracking"""
+    total_iterations = 0
+    for pdf_file in pdf_files:
+        total_pages = document_processor.get_total_pdf_pages(str(pdf_file))
+        chunks_per_doc = (total_pages + pages_per_chunk - 1) // pages_per_chunk
+        total_iterations += len(physician_types) * chunks_per_doc
+    return total_iterations
 
 def main(args):
     load_dotenv()
@@ -56,6 +66,10 @@ def main(args):
     
     # Get all PDF files
     pdf_files = list(docs_dir.glob("*.pdf"))
+    
+    # Calculate total iterations and initialize progress bar
+    total_iterations = calculate_total_iterations(pdf_files, physician_types, args.pages_per_chunk, document_processor)
+    pbar = tqdm(total=total_iterations, desc="Processing chunks")
 
     for pdf_file in pdf_files:
         doc_name = pdf_file.stem
@@ -97,6 +111,14 @@ def main(args):
                 # Aggregate results
                 all_test_cases.extend(response.test_cases)
                 logging.info(f"Generated {len(response.test_cases)} test cases from pages {start_page}-{end_page}")
+                
+                # Update progress bar
+                pbar.update(1)
+                pbar.set_postfix({
+                    'doc': doc_name[:10],
+                    'physician': physician_type.split()[0],
+                    'pages': f"{start_page}-{end_page}"
+                })
             
             # Save aggregated results
             aggregated_response = RetrievalTestCases(test_cases=all_test_cases)
@@ -107,6 +129,8 @@ def main(args):
                 json.dump(aggregated_response.model_dump(), f, indent=2)
             
             logging.info(f"Saved {len(all_test_cases)} total test cases to {output_path}")
+    
+    pbar.close()
 
 if __name__ == "__main__":
     main(sys.argv[1:])
